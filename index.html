@@ -1,0 +1,798 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Café Ocho Roasters</title>
+<meta name="claude:search" content="Online coffee shop for a small family roaster, with a landing page, product grid with roast filters, product pages with size and grind options, a slide-out shopping bag, an about page and a contact page. Warm cream and copper look with slab-serif headlines. Also known as an ecommerce storefront or coffee web store.">
+<meta name="description" content="Café Ocho Roasters: a family coffee roaster. Small-batch coffee, roasted and shipped by our family.">
+<meta property="og:title" content="Café Ocho Roasters"><meta property="og:description" content="Small-batch coffee from a family roaster."><meta property="og:image" content="assets/logo.webp">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<script src="shop-config.js"></script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column of quiet store pages on a parchment dot-grid; colors pulled from the Ocho badge (cream, copper, espresso, berry red) */
+:root{
+  --bg:#f1e1c6;
+  --surface:#e8d3b2;
+  --ink:#3a2216;
+  --muted:#86644f;
+  --line:#d6bc96;
+  --signal:#a83a2a;
+  --copper:#a9603f;
+  --on-copper:#f8eddb;
+  --dot:#d3b78e;
+  /* Slab headlines (like the stamped OCHO in the badge), clean sans body, typewriter mono labels */
+  --font-display:"Zilla Slab",Rockwell,Georgia,serif;
+  --font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --max:1120px;
+}
+/* Single cream theme: the brand color stays the same in light and dark mode */
+:root,:root[data-theme="dark"]{color-scheme:light}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;font-weight:400;padding-inline:20px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto}
+.mono{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-20px;padding-inline:20px}
+.bar{max-width:var(--max);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1;letter-spacing:.06em;color:var(--copper)}
+.badge-img{width:40px;height:40px;border-radius:50%;display:block;flex:none}
+.brand .sub{display:block}
+nav.links{display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:999px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+nav.links a:hover{color:var(--ink)}
+nav.links a[aria-current="page"]{color:var(--ink);background:var(--surface)}
+.bag{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:none;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bag .n{font-variant-numeric:tabular-nums}
+.sig{width:7px;height:7px;border-radius:50%;background:var(--signal);display:inline-block;flex:none}
+.sig.off{background:var(--line)}
+
+/* pages */
+main{padding-block:40px 80px}
+section.page{display:grid;gap:72px}
+.eyebrow{display:flex;align-items:center;gap:8px}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance;letter-spacing:-.01em}
+.display{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:.95;color:var(--ink)}
+.display em{font-style:normal;color:var(--copper)}
+h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.005em}
+.about-lede{font-family:var(--font-display);font-weight:500;letter-spacing:-.01em}
+.mono{font-weight:500;letter-spacing:.08em}
+h1.display{font-size:clamp(48px,9vw,112px)}
+h2{font-size:clamp(22px,2.6vw,30px)}
+p{margin:0;max-width:62ch}
+
+/* hero */
+.hero{display:grid;gap:28px}
+.hero-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero-head p{font-size:17px;color:var(--muted);max-width:34ch}
+.graphic{position:relative;aspect-ratio:16/8;max-width:100%;width:100%;border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:14px 14px}
+.graphic .tag{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center}
+.graphic .size{position:absolute;right:16px;bottom:14px}
+.graphic .eight{position:absolute;inset:0;display:grid;place-items:center}
+.graphic .eight img{width:min(46%,320px);height:auto;border-radius:50%;box-shadow:0 0 0 10px var(--bg),0 0 0 11px var(--line)}
+
+/* hero: soft-focus pour loop behind the name */
+.hero-pour{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:4px;min-height:clamp(420px,46vw,560px);display:grid;place-items:center;background:var(--surface)}
+.hero-pour canvas{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);display:block;filter:blur(5px) grayscale(.55) sepia(.25);opacity:.65}
+.hero-pour::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 50%,var(--surface) 0%,rgba(232,211,178,.55) 45%,rgba(232,211,178,0) 80%);pointer-events:none}
+.hero-pour-copy{position:relative;z-index:1;display:grid;justify-items:center;gap:22px;text-align:center;padding-block:48px;padding-inline:16px;min-width:0}
+.hero-kicker{display:flex;align-items:center;gap:8px}
+.hero-name{font-size:clamp(48px,9vw,128px);letter-spacing:-.03em;line-height:.9}
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media (max-width:720px){.hero-pour{min-height:480px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn:hover{opacity:.85}
+
+/* new product */
+.new{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.new .img{aspect-ratio:1/1;max-width:100%;background:var(--surface);position:relative;display:grid;place-items:center;border-right:1px solid var(--line)}
+.new .info{padding:32px;display:flex;flex-direction:column;gap:18px;justify-content:space-between;min-width:0}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:0}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-variant-numeric:tabular-nums}
+
+/* bag visual (product art placeholder) */
+.pouch{width:46%;aspect-ratio:3/4;max-width:100%;background:var(--copper);color:var(--on-copper);border-radius:6px 6px 10px 10px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pouch::before{content:"";position:absolute;top:10%;left:12%;right:12%;height:1px;background:var(--on-copper);opacity:.4}
+.pouch .pn{font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;font-size:clamp(28px,4vw,46px);line-height:1}
+.pouch .pl{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.pouch.soon{background:none;border:1.5px dashed var(--copper);color:var(--copper)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pouch.dark{background:var(--ink);color:var(--bg)}
+.pouch.light{background:#c98d62;color:#3a2216}
+
+/* section heads */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card{background:var(--bg);display:flex;flex-direction:column;min-width:0}
+.card .img{aspect-ratio:1/1;max-width:100%;background:var(--surface);display:grid;place-items:center;position:relative}
+.card .img .pouch{width:42%}
+.card .badge{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px}
+.card .body{padding:16px;display:grid;gap:6px;flex:1;align-content:start}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:15px}
+.card .price{font-variant-numeric:tabular-nums}
+.card .note{color:var(--muted);font-size:13px}
+.card .add{margin:0 16px 16px;justify-content:center}
+
+/* roast meter */
+.meter{display:flex;gap:3px;align-items:center}
+.meter i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.meter i.on{background:var(--copper)}
+
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{padding:20px 0;display:grid;gap:4px}
+.strip div+div{border-left:1px solid var(--line);padding-left:20px}
+
+/* about */
+.about-lede{font-size:clamp(22px,3vw,34px);line-height:1.25;max-width:24ch;font-weight:400;letter-spacing:-.015em}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cols>div{display:grid;gap:10px;align-content:start;border-top:2px solid var(--copper);padding-top:16px;min-width:0}
+.cols h3{font-size:17px}
+.cols p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.split>*{min-width:0}
+.photo{aspect-ratio:4/5;max-width:100%;border:1px solid var(--line);border-radius:4px;background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:14px 14px;position:relative}
+.photo .tag{position:absolute;left:14px;top:12px}
+
+/* contact */
+.info-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.info-list>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info-list>div>*{min-width:0}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.map{aspect-ratio:16/7;max-width:100%;border:1px solid var(--line);border-radius:4px;background:var(--surface);position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .tag{position:absolute;left:14px;top:12px}
+.formnote{min-height:1.4em}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:28px 40px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot .links{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+
+[hidden]{display:none!important}
+/* product links */
+.card a.img{text-decoration:none;color:inherit}
+.plink{text-decoration:none}
+.plink:hover{text-decoration:underline;text-underline-offset:3px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* product detail */
+.crumbs{display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.pd>*{min-width:0}
+.pd-img{aspect-ratio:1/1;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;position:relative}
+.pd-img .pouch{width:44%}
+.pd-img .pouch .pn{font-size:clamp(40px,6vw,72px)}
+.pd-img .badge{position:absolute;top:16px;left:16px;display:flex;gap:6px;align-items:center}
+.pd-info{display:grid;gap:24px}
+.pd-head{display:grid;gap:10px}
+.pd-price{font-size:22px;font-variant-numeric:tabular-nums}
+.pd-notes{display:flex;gap:6px;flex-wrap:wrap}
+.pd-notes span{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px}
+.opt{display:grid;gap:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 14px;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+.buy{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{border:0;background:none;width:40px;height:42px;cursor:pointer;font-size:16px}
+.qty output{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.buy .btn{flex:1;justify-content:center;min-width:180px}
+.brew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brew div{padding:18px 0;display:grid;gap:4px;min-width:0}
+.brew div+div{border-left:1px solid var(--line);padding-left:18px}
+
+/* bag drawer */
+.scrim{position:fixed;inset:0;background:rgba(58,34,22,.35);z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:31;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(18px + env(safe-area-inset-bottom,0px))}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:24px}
+.x{border:1px solid var(--line);background:none;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:16px}
+.lines{flex:1;overflow:auto;display:grid;align-content:start}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.line .thumb{text-decoration:none;color:inherit;width:56px;aspect-ratio:1/1;background:var(--surface);border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.line .thumb .pouch{width:60%}.line .thumb .pouch .pn{font-size:14px}.line .thumb .pouch .pl{display:none}
+.line .thumb img{width:100%;height:100%;object-fit:cover}
+.line h3{font-size:15px}
+.line .meta{color:var(--muted);font-size:13px}
+.line .ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.line .qty button{width:30px;height:30px}
+.linkbtn{background:none;border:0;padding:0;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.empty{padding:40px 0;display:grid;gap:14px;justify-items:start}
+.drawer-foot{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.drawer-foot .row{display:flex;justify-content:space-between;align-items:baseline}
+.drawer-foot .btn{justify-content:center}
+.subtotal{font-size:20px;font-variant-numeric:tabular-nums}
+.pimg{width:100%;height:100%;object-fit:cover;display:block}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;display:flex;gap:10px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
+
+@media (max-width:900px){
+  .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pd{grid-template-columns:1fr;gap:28px}
+  .brew{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brew div:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .brew div:nth-child(4){border-top:1px solid var(--line)}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .bar{height:auto;padding-block:12px;flex-wrap:wrap}
+  nav.links{order:3;width:100%;margin-inline:-10px}
+  .brand .sub{display:none}
+  .new{grid-template-columns:1fr}
+  .new .img{border-right:0;border-bottom:1px solid var(--line)}
+  .new .info{padding:22px}
+  .split{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .info-list>div{grid-template-columns:90px 1fr}
+  .graphic{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:no-preference){
+  .page{animation:fade .35s ease both}
+  @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="Café Ocho Roasters home">
+      <img class="badge-img" src="assets/logo.webp" alt="">
+      <span class="mark">CAFÉ OCHO</span>
+      <span class="sub mono muted">Roasters</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" data-r="home">Home</a>
+      <a href="#products" data-r="products">Shop</a>
+      <a href="#about" data-r="about">About</a>
+      <a href="#contact" data-r="contact">Contact</a>
+    </nav>
+    <button class="bag" id="bagBtn" type="button" aria-label="Bag"><span class="sig off" id="bagSig"></span>Bag <span class="n" id="bagCount">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section class="page" id="p-home">
+    <div class="hero-pour">
+      <canvas id="pour" aria-hidden="true"></canvas>
+      <div class="hero-pour-copy">
+        <h1 class="display hero-name">Café Ocho<br>Roasters</h1>
+        <div class="hero-ctas"><a class="btn" href="#products">Shop coffee <span aria-hidden="true">→</span></a><a class="btn ghost" href="#about">Our story</a></div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:20px">
+      <div class="shead"><div class="eyebrow mono"><span class="sig"></span>New release</div><span class="mono muted">Coming soon</span></div>
+      <div class="new" id="newProduct"></div>
+    </div>
+
+    <div style="display:grid;gap:20px">
+      <div class="shead"><h2>Bestsellers</h2><a class="mono" href="#products">View all →</a></div>
+      <div class="grid" id="bestGrid"></div>
+    </div>
+
+    <div class="strip">
+      <div><span class="mono">Roasted to order</span><span class="muted">Shipped within days of roasting</span></div>
+      <div><span class="mono">Free shipping</span><span class="muted">On orders over $50</span></div>
+      <div><span class="mono">Family owned</span><span class="muted">Sourced and roasted by us</span></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="page" id="p-products" hidden>
+    <div style="display:grid;gap:16px">
+      <span class="mono muted">Shop / All coffee</span>
+      <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Coffee</h1>
+    </div>
+    <div style="display:grid;gap:20px">
+      <div class="shead">
+        <div class="filters" role="group" aria-label="Filter by roast">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-f="Light" aria-pressed="false">Light</button>
+          <button class="chip" type="button" data-f="Medium" aria-pressed="false">Medium</button>
+          <button class="chip" type="button" data-f="Dark" aria-pressed="false">Dark</button>
+        </div>
+        <span class="mono muted" id="resultCount"></span>
+      </div>
+      <div class="grid three" id="allGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="page" id="p-product" hidden></section>
+
+  <!-- ABOUT -->
+  <section class="page" id="p-about" hidden>
+    <div style="display:grid;gap:24px">
+      <span class="mono muted">About</span>
+      <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Café Ocho</h1>
+      <p class="about-lede">A family coffee roaster. We roast in small batches and sell straight to you.</p>
+    </div>
+    <div class="split">
+      <div class="photo" role="img" aria-label="Space reserved for family or roastery photo"><span class="tag mono muted">Photo · family / roastery</span></div>
+      <div style="display:grid;gap:18px">
+        <span class="mono"><span class="sig"></span>&nbsp; Our story</span>
+        <p>[Your family's story goes here. Where the business started, who roasts the coffee, and why it's called Ocho.]</p>
+        <p class="muted">[A second paragraph on where your beans come from and how you choose them.]</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><span class="mono muted">Value</span><h3>Small batches</h3><p>Every bag is roasted in small runs so it reaches you fresh.</p></div>
+      <div><span class="mono muted">Value</span><h3>Family run</h3><p>Sourcing, roasting and packing are all done by our family.</p></div>
+      <div><span class="mono muted">Value</span><h3>Simple lineup</h3><p>A short list of coffees we know well, instead of dozens we don't.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="p-contact" hidden>
+    <div style="display:grid;gap:16px">
+      <span class="mono muted">Contact / Location</span>
+      <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find us</h1>
+    </div>
+    <div class="map" role="img" aria-label="Map placeholder">
+      <svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="var(--line)" stroke-width="1.5" fill="none">
+          <path d="M0 90 H800 M0 210 H800 M0 300 H800 M140 0 V350 M330 0 V350 M520 0 V350 M690 0 V350"/>
+          <path d="M0 340 L800 20" stroke-width="6"/>
+        </g>
+        <circle cx="425" cy="150" r="22" fill="var(--signal)" opacity=".15"/>
+        <circle cx="425" cy="150" r="7" fill="var(--signal)"/>
+      </svg>
+      <span class="tag mono muted">Map · add address</span>
+    </div>
+    <div class="split">
+      <div class="info-list">
+        <div><span class="mono muted">Address</span><span>[Street address]<br>[City, State ZIP]</span></div>
+        <div><span class="mono muted">Hours</span><span>[Mon–Fri 7:00–15:00]<br>[Sat–Sun 8:00–14:00]</span></div>
+        <div><span class="mono muted">Email</span><span>[hello@cafeocho.com]</span></div>
+        <div><span class="mono muted">Phone</span><span>[(000) 000-0000]</span></div>
+        <div><span class="mono muted">Social</span><span>[@cafeochoroasters]</span></div>
+      </div>
+      <form id="contactForm" novalidate>
+        <span class="mono"><span class="sig"></span>&nbsp; Send a message</span>
+        <label for="cf-name"><span class="mono muted">Name</span><input id="cf-name" name="name" autocomplete="name" required></label>
+        <label for="cf-email"><span class="mono muted">Email</span><input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="cf-topic"><span class="mono muted">Topic</span>
+          <select id="cf-topic" name="topic"><option>General question</option><option>Order help</option><option>Wholesale</option></select></label>
+        <label for="cf-msg"><span class="mono muted">Message</span><textarea id="cf-msg" name="msg" required></textarea></label>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Send</button><span class="formnote muted" id="formNote" aria-live="polite"></span></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand"><img class="badge-img" src="assets/logo.webp" alt=""><span class="mark" style="font-size:20px">CAFÉ OCHO</span><span class="mono muted">Roasters</span></span>
+    <div class="links mono"><a href="#products">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <span class="mono muted">© 2026 Café Ocho Roasters<span id="previewTag"> · Preview</span></span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head"><h2 id="drawerTitle">Your bag</h2><button class="x" type="button" id="drawerClose" aria-label="Close bag">✕</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="row"><span class="mono muted">Subtotal</span><span class="subtotal" id="subtotal">$0</span></div>
+    <span class="muted" style="font-size:13px">Shipping and taxes are calculated at checkout.</span>
+    <button class="btn" type="button" id="checkoutBtn">Checkout</button>
+    <span class="muted" style="font-size:13px" id="checkoutNote" aria-live="polite"></span>
+  </div>
+</aside>
+<div class="toast mono" id="toast" hidden><span class="sig"></span><span id="toastMsg"></span></div>
+
+<script>
+// Lineup sourced through Bellwether Coffee. Prices and roast levels are placeholders to confirm.
+const PRODUCTS=[
+  {id:"01",name:"Guatemala Manos de Mujer",roast:"Medium",level:3,price:20,best:true,
+   note:"Bing cherry, nougat, almond brittle",origin:"Huehuetenango, Guatemala",process:"Washed",alt:"1,400–1,600 m",variety:"Bourbon, Typica, Caturra",
+   desc:"Grown and processed by women landowners in the ACODIHUE cooperative in the Cuchumatán mountains. Manos de Mujer means “women’s hands.”"},
+  {id:"02",name:"Meridian Blend",roast:"Dark",level:4,price:18,best:true,
+   note:"Caramel, toffee, dark chocolate",origin:"Central & South America",process:"Washed",alt:"Various",variety:"Various",
+   desc:"A versatile everyday blend with full body, balanced acidity and natural sweetness. Smooth at lighter roasts, richer at darker ones."},
+  {id:"03",name:"Mexico Sierra Azul",roast:"Medium",level:3,price:20,best:true,
+   note:"Dark chocolate, navel orange, raw sugar",origin:"Chiapas, Mexico",process:"Washed",alt:"1,200–1,900 m",variety:"Typica, Bourbon, Mundo Novo, Geisha",
+   desc:"A women’s lot from Café Sierra Azul, a young cooperative inside the El Triunfo Biosphere Reserve. Grown organically by certified organic producers."},
+  {id:"04",name:"Sumatra Bahtera",roast:"Dark",level:4,price:20,
+   note:"Ripe cantaloupe, balsam, crème brûlée",origin:"Aceh, Sumatra",process:"Wet-hulled",alt:"1,100–1,500 m",variety:"Catuai, Gayo 1, 2 & 3",
+   desc:"From the Bahtera Cooperative, more than 2,000 smallholder farmers in the Gayo highlands. Processed with Sumatra’s traditional wet-hulling method."},
+  {id:"05",name:"Colombia Asobombo",roast:"Light",level:2,price:21,best:true,
+   note:"Marzipan, tropical fruit, maple syrup",origin:"Huila, Colombia",process:"Washed",alt:"1,400–1,800 m",variety:"Castillo, Caturra, Colombia, Bourbon",
+   desc:"A women’s lot from 85 members of the Asobombo association. Grown organically, with premiums reinvested in their farms."},
+  {id:"06",name:"Decaf Honduras Copán SWP",roast:"Medium",level:3,price:20,
+   note:"Dark chocolate, toffee, roasted walnut",origin:"Copán, Honduras",process:"Washed · Swiss Water decaf",alt:"1,000–1,500 m",variety:"Catuai, Pacas",
+   desc:"Decaffeinated with the Swiss Water Process, which uses only water, temperature and time, so the coffee keeps its character."},
+  {id:"07",name:"Nicaragua Los Ocotes",roast:"Medium",level:3,price:20,
+   note:"[Tasting notes]",origin:"Nueva Segovia, Nicaragua",process:"[Process]",alt:"[Altitude]",variety:"[Variety]",
+   desc:"[Description from Bellwether’s listing]"},
+  {id:"08",name:"Pacific Fiji Blend",soon:true,note:"A new blend, coming soon."},
+  {id:"09",name:"Costa Rican",soon:true,isNew:true,tag:"Small batch · Limited release",note:"A small-batch limited release, coming soon."}
+];
+const BREW={
+  Light:{method:"Pour over",ratio:"1:16",temp:"201°F / 94°C",time:"3:00"},
+  Medium:{method:"Drip or pour over",ratio:"1:16",temp:"200°F / 93°C",time:"4:00"},
+  Dark:{method:"French press",ratio:"1:15",temp:"198°F / 92°C",time:"4:00"}
+};
+const fmt=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
+// ---- Shopify connection (settings live in shop-config.js) ----
+const CFG=window.OCHO_SHOP||{};
+const SHOP_ON=!!CFG.domain;
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+PRODUCTS.forEach(p=>{p.handle=p.handle||slug(p.name)});
+async function sf(query,variables){
+  const headers={"Content-Type":"application/json"};
+  if(CFG.token)headers["X-Shopify-Storefront-Access-Token"]=CFG.token;
+  const r=await fetch(`https://${CFG.domain.replace(/^https?:\/\//,"").replace(/\/$/,"")}/api/${CFG.apiVersion||"2026-07"}/graphql.json`,{method:"POST",headers,body:JSON.stringify({query,variables})});
+  if(!r.ok)throw new Error("Shopify answered "+r.status);
+  const j=await r.json();if(j.errors)throw new Error(j.errors.map(e=>e.message).join("; "));return j.data;
+}
+const norm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
+function pickVariant(p,size,grind){
+  const score=v=>{let s=0;for(const[k,val]of Object.entries(v.opts)){
+    if(k==="size"||k==="weight")s+=norm(val)===norm(size)?2:-5;
+    else if(k==="grind")s+=norm(val)===norm(grind)?2:-5;}
+    return s+(v.avail?1:0)};
+  return p.shop.variants.slice().sort((a,b)=>score(b)-score(a))[0];
+}
+const optValues=(p,key)=>p.shop?[...new Set(p.shop.variants.map(v=>v.opts[key]||(key==="size"?v.opts.weight:null)).filter(Boolean))]:null;
+const sizesFor=p=>p.shop?optValues(p,"size"):["12 oz","2 lb"];
+const GRINDS=["Whole bean","Drip","Pour over","French press","Espresso","Coarse (cold brew)"];
+const grindsFor=p=>{const g=p.shop&&optValues(p,"grind");return g&&g.length?g:GRINDS};
+const soldOut=p=>!!(p.shop&&!p.shop.avail);
+async function loadShop(){
+  const d=await sf(`{products(first:100){nodes{handle title description productType availableForSale featuredImage{url altText}
+    variants(first:50){nodes{id availableForSale price{amount} selectedOptions{name value}}}}}}`);
+  d.products.nodes.forEach(s=>{
+    let p=PRODUCTS.find(x=>x.handle===s.handle);
+    if(!p){const roast=["Light","Medium","Dark"].includes(s.productType)?s.productType:"Medium";
+      p={id:String(PRODUCTS.length+1).padStart(2,"0"),handle:s.handle,name:s.title,roast,level:{Light:2,Medium:3,Dark:4}[roast],
+         note:"",desc:s.description||"",origin:"—",process:"—",alt:"—",variety:"—"};PRODUCTS.push(p)}
+    p.shop={avail:s.availableForSale,variants:s.variants.nodes.map(v=>({id:v.id,avail:v.availableForSale,price:+v.price.amount,
+      opts:Object.fromEntries(v.selectedOptions.map(o=>[o.name.toLowerCase(),o.value]))}))};
+    p.price=Math.min(...p.shop.variants.map(v=>v.price));
+    if(p.soon){p.soon=false}
+    if(s.featuredImage){p.image=s.featuredImage.url;p.imageAlt=s.featuredImage.altText||s.title}
+  });
+}
+const meter=l=>`<span class="meter" aria-label="Roast level ${l} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=l?'on':''}"></i>`).join("")}</span>`;
+const pouch=p=>p.image?`<img class="pimg" src="${p.image}" alt="${p.imageAlt||p.name}" loading="lazy">`:`<div class="pouch ${p.soon?"soon":p.roast==="Dark"?"dark":p.roast==="Light"?"light":""}" aria-hidden="true"><span class="pl">Ocho</span><span class="pn">${p.id}</span><span class="pl">${p.soon?"Soon":p.roast}</span></div>`;
+const card=p=>p.soon?`<article class="card">
+  <a class="img" href="#product-${p.id}" aria-label="${p.name}"><span class="badge mono"><span class="sig"></span>Coming soon</span>${pouch(p)}</a>
+  <div class="body">
+    <div class="row"><h3><a class="plink" href="#product-${p.id}">${p.name}</a></h3></div>
+    <div class="row"><span class="mono muted">${p.tag||"Coming soon"}</span></div>
+    <p class="note">${p.note}</p>
+  </div>
+  <button class="btn ghost add" type="button" disabled>Coming soon</button>
+</article>`:`<article class="card">
+  <a class="img" href="#product-${p.id}" aria-label="${p.name}">${pouch(p)}</a>
+  <div class="body">
+    <div class="row"><h3><a class="plink" href="#product-${p.id}">${p.name}</a></h3><span class="price">${fmt(p.price)}</span></div>
+    <div class="row"><span class="mono muted">${p.roast}${sizesFor(p)[0]?" · "+sizesFor(p)[0]:""}</span>${meter(p.level)}</div>
+    <p class="note">${p.note}</p>
+  </div>
+  ${soldOut(p)?`<button class="btn ghost add" type="button" disabled>Sold out</button>`:`<button class="btn ghost add" type="button" data-add="${p.id}">Add to bag</button>`}
+</article>`;
+
+function renderHome(){
+document.getElementById("bestGrid").innerHTML=PRODUCTS.filter(p=>p.best).map(card).join("");
+
+const np=PRODUCTS.find(p=>p.isNew);if(!np)return;
+document.getElementById("newProduct").innerHTML=`
+  <div class="img">${pouch(np)}</div>
+  <div class="info">
+    <div style="display:grid;gap:12px">
+      <span class="mono muted">No. ${np.id} · ${np.tag}</span>
+      <h2 style="font-size:clamp(28px,3.4vw,40px)">${np.name}</h2>
+      <p class="muted">A small-batch Costa Rican coffee, roasted in a limited run. Details to come.</p>
+    </div>
+    <span class="mono"><span class="sig"></span>&nbsp; ${np.soon?"Coming soon":"Available now · "+fmt(np.price)}</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#products">Shop current coffee</a><a class="btn ghost" href="#product-${np.id}">View details</a></div>
+  </div>`;
+}
+renderHome();
+
+let filter="all";
+function renderAll(){
+  const list=PRODUCTS.filter(p=>filter==="all"||p.roast===filter);
+  document.getElementById("allGrid").innerHTML=list.map(card).join("");
+  document.getElementById("resultCount").textContent=list.length+(list.length===1?" coffee":" coffees");
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  filter=c.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c?"true":"false"));
+  renderAll();
+}));
+renderAll();
+
+// ---- Bag: saved on this device; checkout goes to Shopify once it's connected ----
+let tTimer;
+function toast(msg){const t=document.getElementById("toast");document.getElementById("toastMsg").textContent=msg;t.hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>t.hidden=true,2600)}
+const CART_KEY="ocho-bag-v1";
+let cart=(()=>{try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch(e){return[]}})();
+const saveCart=()=>{try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}};
+function lineInfo(l){const p=PRODUCTS.find(x=>x.handle===l.handle);if(!p||p.soon)return null;
+  const v=p.shop?pickVariant(p,l.size,l.grind):null;return{p,v,unit:v?v.price:sizePrice(p,l.size,l.grind)}}
+function addToBag(p,size,grind,qty){
+  const key=[p.handle,size,grind].join("|");const l=cart.find(x=>x.key===key);
+  if(l)l.qty=Math.min(99,l.qty+qty);else cart.push({key,handle:p.handle,size,grind,qty});
+  saveCart();renderBag();toast(`${qty} × ${p.name} added to bag`);
+}
+function renderBag(){
+  const n=cart.reduce((a,l)=>a+l.qty,0);
+  document.getElementById("bagCount").textContent=n;document.getElementById("bagSig").classList.toggle("off",!n);
+  const el=document.getElementById("lines");
+  if(!cart.length){el.innerHTML=`<div class="empty"><p class="muted">Your bag is empty.</p><a class="btn ghost" href="#products" data-close>Shop coffee</a></div>`;document.getElementById("drawerFoot").hidden=true;return}
+  document.getElementById("drawerFoot").hidden=false;
+  let sub=0;
+  el.innerHTML=cart.map((l,i)=>{const info=lineInfo(l);if(!info)return"";sub+=info.unit*l.qty;
+    return`<div class="line"><a class="thumb" href="#product-${info.p.id}" data-close aria-label="${info.p.name}">${pouch(info.p)}</a>
+      <div><h3>${info.p.name}</h3><div class="meta">${[l.size,l.grind].filter(Boolean).join(" · ")}</div>
+      <div class="ctl"><div class="qty"><button type="button" data-lq="${i}" data-d="-1" aria-label="Fewer">−</button><output>${l.qty}</output><button type="button" data-lq="${i}" data-d="1" aria-label="More">+</button></div>
+      <button class="linkbtn" type="button" data-rm="${i}">Remove</button></div></div>
+      <span class="price">${fmt(info.unit*l.qty)}</span></div>`}).join("");
+  document.getElementById("subtotal").textContent=fmt(sub);
+  const btn=document.getElementById("checkoutBtn"),note=document.getElementById("checkoutNote");
+  const ready=SHOP_ON&&cart.every(l=>{const i=lineInfo(l);return i&&i.v});
+  btn.disabled=!ready;btn.textContent=ready?"Checkout":"Checkout opens soon";
+  note.textContent=ready?"":"Online ordering isn't open yet. Your bag is saved on this device.";
+}
+function openBag(){document.getElementById("drawer").hidden=false;document.getElementById("scrim").hidden=false;document.getElementById("drawerClose").focus()}
+function closeBag(){document.getElementById("drawer").hidden=true;document.getElementById("scrim").hidden=true}
+document.getElementById("bagBtn").addEventListener("click",openBag);
+document.getElementById("drawerClose").addEventListener("click",closeBag);
+document.getElementById("scrim").addEventListener("click",closeBag);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBag()});
+document.getElementById("drawer").addEventListener("click",e=>{
+  if(e.target.closest("[data-close]"))closeBag();
+  const q=e.target.closest("[data-lq]");if(q){const l=cart[+q.dataset.lq];l.qty+=+q.dataset.d;if(l.qty<1)cart.splice(+q.dataset.lq,1);saveCart();renderBag()}
+  const rm=e.target.closest("[data-rm]");if(rm){cart.splice(+rm.dataset.rm,1);saveCart();renderBag()}
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]");if(!b)return;
+  const p=PRODUCTS.find(x=>x.id===b.dataset.add);if(!p||soldOut(p))return;
+  addToBag(p,sizesFor(p)[0]||"",p.shop&&optValues(p,"grind").length?grindsFor(p)[0]:"Whole bean",1);
+});
+document.getElementById("checkoutBtn").addEventListener("click",async()=>{
+  const btn=document.getElementById("checkoutBtn"),note=document.getElementById("checkoutNote");
+  btn.disabled=true;btn.textContent="Opening checkout…";note.textContent="";
+  try{
+    const lines=cart.map(l=>{const{v}=lineInfo(l);const attributes=[];
+      if(!("grind" in v.opts)&&l.grind)attributes.push({key:"Grind",value:l.grind});
+      return{merchandiseId:v.id,quantity:l.qty,attributes}});
+    const d=await sf(`mutation($lines:[CartLineInput!]!){cartCreate(input:{lines:$lines}){cart{checkoutUrl} userErrors{message}}}`,{lines});
+    const r=d.cartCreate;if(r.userErrors.length)throw new Error(r.userErrors[0].message);
+    location.href=r.cart.checkoutUrl;
+  }catch(err){note.textContent="Checkout couldn't open: "+err.message;btn.disabled=false;btn.textContent="Checkout"}
+});
+renderBag();
+// Contact form (preview only)
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,note=document.getElementById("formNote");
+  if(!f.name.value.trim()||!f.email.value.includes("@")||!f.msg.value.trim()){note.textContent="Add your name, a valid email and a message.";return}
+  note.textContent="Thanks. This preview doesn't send messages yet.";f.reset();
+});
+
+// Hero pour loop, drawn soft and out of focus behind the name (placeholder until real footage)
+(function(){
+  const cv=document.getElementById("pour");if(!cv)return;
+  const ctx=cv.getContext("2d");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,ripples=[],drops=[],lastRipple=-1,prevT=0;
+  const P=9,FALL=.55,END=6.4,TAIL=.55;
+  function size(){const r=cv.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);if(reduce)draw(3.2)}
+  new ResizeObserver(size).observe(cv);
+  function geom(){
+    const cupW=Math.min(W*.34,H*.5), cx=W*.5, bottom=H*.86, cupH=cupW*.8, rimY=bottom-cupH, rx=cupW/2, ry=cupW*.14;
+    return{cupW,cx,bottom,cupH,rimY,rx,ry,surfY:rimY+ry*.12,impX:cx+rx*.12};
+  }
+  function ell(x,y,a,b){ctx.beginPath();ctx.ellipse(x,y,Math.max(a,.1),Math.max(b,.1),0,0,Math.PI*2)}
+  function span(ph,g){
+    if(ph>=END+TAIL)return null;
+    const head=ph<FALL?g.surfY*Math.pow(ph/FALL,2):g.surfY;
+    const top=ph<END?0:g.surfY*Math.pow((ph-END)/TAIL,2);
+    return[top,head];
+  }
+  const bokeh=Array.from({length:9},(_,i)=>({x:Math.random(),y:Math.random(),r:.04+Math.random()*.07,s:.2+Math.random()*.5,p:i*1.7}));
+  function update(t,g){
+    const dt=Math.min(.05,Math.max(0,t-prevT));prevT=t;
+    const ph=t%P, touching=ph>=FALL&&ph<END+TAIL;
+    if(touching&&t-lastRipple>.32){ripples.push({t});lastRipple=t}
+    if(touching&&Math.random()<.35){drops.push({x:g.impX,y:g.surfY,vx:(Math.random()-.5)*g.cupW*.9,vy:-g.cupW*(.6+Math.random()*.7),r:1.5+Math.random()*2})}
+    drops.forEach(d=>{d.vy+=g.cupW*6*dt;d.x+=d.vx*dt;d.y+=d.vy*dt});
+    drops=drops.filter(d=>!(d.vy>0&&d.y>g.surfY));
+    ripples=ripples.filter(r=>t-r.t<1.4);
+  }
+  function draw(t){
+    if(!W||!H)return;
+    const g=geom(), ph=t%P;
+    ctx.clearRect(0,0,W,H);
+    // drifting bokeh lights
+    bokeh.forEach(b=>{const x=(b.x+Math.sin(t*.05*b.s+b.p)*.04)*W, y=(b.y+Math.cos(t*.04*b.s+b.p)*.04)*H, r=b.r*Math.max(W,H);
+      const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(169,96,63,.28)");gr.addColorStop(1,"rgba(169,96,63,0)");
+      ctx.fillStyle=gr;ctx.fillRect(x-r,y-r,r*2,r*2)});
+    // saucer
+    ctx.fillStyle="rgba(58,34,22,.25)";ell(g.cx,g.bottom+g.cupW*.07,g.cupW*.95,g.cupW*.17);ctx.fill();
+    ctx.fillStyle="#efe3cd";ell(g.cx,g.bottom,g.cupW*.85,g.cupW*.15);ctx.fill();
+    // handle
+    ctx.lineWidth=g.cupW*.085;ctx.strokeStyle="#cdb895";ctx.beginPath();
+    ctx.ellipse(g.cx+g.rx*.92,g.rimY+g.cupH*.42,g.cupW*.2,g.cupH*.25,0,-Math.PI/2,Math.PI/2);ctx.stroke();
+    // cup
+    ctx.beginPath();ctx.moveTo(g.cx-g.rx,g.rimY);
+    ctx.bezierCurveTo(g.cx-g.rx,g.rimY+g.cupH*.7,g.cx-g.rx*.75,g.bottom,g.cx,g.bottom);
+    ctx.bezierCurveTo(g.cx+g.rx*.75,g.bottom,g.cx+g.rx,g.rimY+g.cupH*.7,g.cx+g.rx,g.rimY);
+    ctx.ellipse(g.cx,g.rimY,g.rx,g.ry,0,0,Math.PI,true);ctx.closePath();
+    let bg=ctx.createLinearGradient(g.cx-g.rx,0,g.cx+g.rx,0);
+    bg.addColorStop(0,"#a88f6a");bg.addColorStop(.35,"#f7eedf");bg.addColorStop(.6,"#ece0ca");bg.addColorStop(1,"#b09875");
+    ctx.fillStyle=bg;ctx.fill();
+    // coffee
+    ctx.fillStyle="#c4ad88";ell(g.cx,g.rimY,g.rx*.94,g.ry*.88);ctx.fill();
+    ctx.save();ell(g.cx,g.rimY+g.ry*.12,g.rx*.9,g.ry*.78);ctx.clip();
+    let cg=ctx.createRadialGradient(g.impX,g.surfY,0,g.impX,g.surfY,g.rx);
+    cg.addColorStop(0,"#6a3519");cg.addColorStop(1,"#2c1408");
+    ctx.fillStyle=cg;ctx.fillRect(g.cx-g.rx,g.rimY-g.ry,g.cupW,g.ry*2);
+    ctx.lineWidth=3;
+    ripples.forEach(r=>{const a=t-r.t, rad=a*g.rx*.95, al=Math.max(0,.6-a*.4);
+      ctx.strokeStyle="rgba(214,150,100,"+al+")";ell(g.impX,g.surfY,rad,rad*g.ry/g.rx);ctx.stroke()});
+    ctx.restore();
+    // stream
+    const sp=span(ph,g);
+    if(sp){
+      const[top,bot]=sp, N=36, L=[], R=[];
+      for(let i=0;i<=N;i++){const y=top+(bot-top)*i/N, k=y/g.surfY;
+        const w=g.cupW*(.026+.03*(1-k)), x=g.impX+Math.sin(y*.035-t*6)*1.5+(1-k)*g.cupW*.03;
+        L.push([x-w,y]);R.push([x+w,y])}
+      ctx.beginPath();L.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+      for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i][0],R[i][1]);ctx.closePath();
+      ctx.fillStyle="#4a2412";ctx.fill();
+    }
+    ctx.beginPath();ctx.ellipse(g.cx,g.rimY,g.rx,g.ry,0,0,Math.PI);ctx.strokeStyle="#fbf5ea";ctx.lineWidth=3;ctx.stroke();
+    ctx.fillStyle="#4a2412";drops.forEach(d=>{ell(d.x,d.y,d.r,d.r);ctx.fill()});
+  }
+  function frame(ms){const t=ms/1000;if(cv.offsetParent!==null){const g=geom();update(t,g);draw(t)}else prevT=t;requestAnimationFrame(frame)}
+  size();
+  if(reduce)draw(3.2);else requestAnimationFrame(frame);
+})();
+
+// Product detail pages
+const pdState={size:"12 oz",grind:"Whole bean",qty:1};
+function sizePrice(p,size,grind="Whole bean"){if(p.shop)return pickVariant(p,size,grind).price;return size==="2 lb"?Math.round(p.price*2.4):p.price}
+function renderProduct(p){
+  if(p.soon){
+    document.getElementById("p-product").innerHTML=`
+    <div class="crumbs mono muted"><a href="#products">Shop</a><span>/</span><a href="#products">Coffee</a><span>/</span><span style="color:var(--ink)">${p.name}</span></div>
+    <div class="pd">
+      <div class="pd-img"><span class="badge mono"><span class="sig"></span>Coming soon</span>${pouch(p)}</div>
+      <div class="pd-info">
+        <div class="pd-head">
+          <span class="mono muted">No. ${p.id} · ${p.tag||"Coming soon"}</span>
+          <h1 class="display" style="font-size:clamp(40px,5.5vw,68px)">${p.name}</h1>
+        </div>
+        <p>${p.note} Check back for tasting notes, origin details and pricing.</p>
+        <div class="buy"><button class="btn" type="button" disabled>Coming soon</button><a class="btn ghost" href="#products">Shop current coffee</a></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:20px">
+      <div class="shead"><h2>Available now</h2><a class="mono" href="#products">View all →</a></div>
+      <div class="grid three">${PRODUCTS.filter(x=>!x.soon&&x.best).slice(0,3).map(card).join("")}</div>
+    </div>`;
+    return;
+  }
+  const b=BREW[p.roast];
+  const related=PRODUCTS.filter(x=>x.id!==p.id&&!x.soon).sort((x,y)=>(y.roast===p.roast)-(x.roast===p.roast)).slice(0,3);
+  const grinds=grindsFor(p),sizes=sizesFor(p);
+  if(sizes.length&&!sizes.includes(pdState.size))pdState.size=sizes[0];
+  if(!grinds.includes(pdState.grind))pdState.grind=grinds[0];
+  document.getElementById("p-product").innerHTML=`
+    <div class="crumbs mono muted"><a href="#products">Shop</a><span>/</span><a href="#products">Coffee</a><span>/</span><span style="color:var(--ink)">${p.name}</span></div>
+    <div class="pd">
+      <div class="pd-img">${p.isNew?'<span class="badge mono"><span class="sig"></span>New</span>':''}${pouch(p)}</div>
+      <div class="pd-info">
+        <div class="pd-head">
+          <span class="mono muted">No. ${p.id} · ${p.roast} roast</span>
+          <h1 class="display" style="font-size:clamp(40px,5.5vw,68px)">${p.name}</h1>
+          <span class="pd-price" id="pdPrice">${fmt(sizePrice(p,pdState.size,pdState.grind))}</span>
+        </div>
+        <div class="pd-notes">${p.note.split(", ").map(n=>`<span>${n}</span>`).join("")}</div>
+        <p>${p.desc}</p>
+        ${sizes.length?`<div class="opt"><span class="mono muted">Size</span>
+          <div class="seg" role="group" aria-label="Size">${sizes.map(z=>`<button type="button" data-size="${z}" aria-pressed="${z===pdState.size}">${z} · ${fmt(sizePrice(p,z,pdState.grind))}</button>`).join("")}</div></div>`:""}
+        <label class="opt" for="pd-grind"><span class="mono muted">Grind</span>
+          <select id="pd-grind">${grinds.map(g=>`<option${g===pdState.grind?" selected":""}>${g}</option>`).join("")}</select></label>
+        <div class="buy">
+          <div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><output id="pdQty">${pdState.qty}</output><button type="button" data-q="1" aria-label="More">+</button></div>
+          <button class="btn" type="button" id="pdAdd"${soldOut(p)?" disabled":""}>${soldOut(p)?"Sold out":"Add to bag"}</button>
+        </div>
+        <dl class="specs mono" style="border-top:1px solid var(--line);padding-top:20px">
+          <dt>Origin</dt><dd>${p.origin}</dd>
+          <dt>Process</dt><dd>${p.process}</dd>
+          <dt>Altitude</dt><dd>${p.alt}</dd>
+          <dt>Variety</dt><dd>${p.variety}</dd>
+          <dt>Roast</dt><dd>${p.roast} ${meter(p.level)}</dd>
+        </dl>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="shead"><h2>How we brew it</h2><span class="mono muted">${b.method}</span></div>
+      <div class="brew">
+        <div><span class="mono muted">Method</span><span>${b.method}</span></div>
+        <div><span class="mono muted">Ratio</span><span>${b.ratio}</span></div>
+        <div><span class="mono muted">Water</span><span>${b.temp}</span></div>
+        <div><span class="mono muted">Time</span><span>${b.time}</span></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:20px">
+      <div class="shead"><h2>You might also like</h2><a class="mono" href="#products">View all →</a></div>
+      <div class="grid three">${related.map(card).join("")}</div>
+    </div>`;
+  const sec=document.getElementById("p-product");
+  sec.querySelectorAll("[data-size]").forEach(btn=>btn.addEventListener("click",()=>{
+    pdState.size=btn.dataset.size;
+    sec.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",x===btn?"true":"false"));
+    document.getElementById("pdPrice").textContent=fmt(sizePrice(p,pdState.size,pdState.grind));
+  }));
+  document.getElementById("pd-grind").addEventListener("change",e=>{pdState.grind=e.target.value;document.getElementById("pdPrice").textContent=fmt(sizePrice(p,pdState.size,pdState.grind))});
+  sec.querySelectorAll("[data-q]").forEach(btn=>btn.addEventListener("click",()=>{
+    pdState.qty=Math.max(1,Math.min(20,pdState.qty+Number(btn.dataset.q)));
+    document.getElementById("pdQty").textContent=pdState.qty;
+  }));
+  document.getElementById("pdAdd").addEventListener("click",()=>{
+    addToBag(p,sizes.length?pdState.size:"",pdState.grind,pdState.qty);
+  });
+}
+
+// Router
+const ROUTES=["home","products","about","contact","product"];
+let lastProduct=null;
+function route(keepScroll){
+  const h=location.hash.slice(1);
+  const m=h.match(/^product-(\d+)$/);
+  const prod=m&&PRODUCTS.find(p=>p.id===m[1]);
+  const r=prod?"product":(ROUTES.includes(h)&&h!=="product"?h:"home");
+  if(prod){if(lastProduct!==prod.id){pdState.size="12 oz";pdState.grind="Whole bean";pdState.qty=1}lastProduct=prod.id;renderProduct(prod);document.title=prod.name+" · Café Ocho Roasters"}
+  else document.title="Café Ocho Roasters";
+  ROUTES.forEach(k=>document.getElementById("p-"+k).hidden=k!==r);
+  const navR=r==="product"?"products":r;
+  document.querySelectorAll("nav.links a").forEach(a=>{if(a.dataset.r===navR)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(!keepScroll)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>route());route();
+// Pull live products, prices and stock from Shopify when it's connected
+if(SHOP_ON){document.getElementById("previewTag").hidden=true;
+  loadShop().then(()=>{renderHome();renderAll();renderBag();route(true)})
+    .catch(err=>console.warn("Shopify not reachable, showing the built-in lineup:",err.message));}
+</script>
+
+</body></html>
