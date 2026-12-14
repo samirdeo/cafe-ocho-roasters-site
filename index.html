@@ -470,7 +470,11 @@ const optValues=(p,key)=>p.shop?[...new Set(p.shop.variants.map(v=>v.opts[key]||
 const sizesFor=p=>p.shop?optValues(p,"size"):["12 oz","2 lb"];
 const GRINDS=["Whole bean","Drip","Pour over","French press","Espresso","Coarse (cold brew)"];
 const grindsFor=p=>{const g=p.shop&&optValues(p,"grind");return g&&g.length?g:GRINDS};
+let SHOP_LOADED=false;
 const soldOut=p=>!!(p.shop&&!p.shop.avail);
+const notInShop=p=>SHOP_LOADED&&!p.shop;
+const cantBuy=p=>soldOut(p)||notInShop(p);
+const buyLabel=p=>soldOut(p)?"Sold out":notInShop(p)?"Coming soon":"Add to bag";
 async function loadShop(){
   const d=await sf(`{products(first:100){nodes{handle title description productType availableForSale featuredImage{url altText}
     variants(first:50){nodes{id availableForSale price{amount} selectedOptions{name value}}}}}}`);
@@ -503,7 +507,7 @@ const card=p=>p.soon?`<article class="card">
     <div class="row"><span class="mono muted">${p.roast}${sizesFor(p)[0]?" · "+sizesFor(p)[0]:""}</span>${meter(p.level)}</div>
     <p class="note">${p.note}</p>
   </div>
-  ${soldOut(p)?`<button class="btn ghost add" type="button" disabled>Sold out</button>`:`<button class="btn ghost add" type="button" data-add="${p.id}">Add to bag</button>`}
+  ${cantBuy(p)?`<button class="btn ghost add" type="button" disabled>${buyLabel(p)}</button>`:`<button class="btn ghost add" type="button" data-add="${p.id}">Add to bag</button>`}
 </article>`;
 
 function renderHome(){
@@ -582,7 +586,7 @@ document.getElementById("drawer").addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-add]");if(!b)return;
-  const p=PRODUCTS.find(x=>x.id===b.dataset.add);if(!p||soldOut(p))return;
+  const p=PRODUCTS.find(x=>x.id===b.dataset.add);if(!p||cantBuy(p))return;
   addToBag(p,sizesFor(p)[0]||"",p.shop&&optValues(p,"grind").length?grindsFor(p)[0]:"Whole bean",1);
 });
 document.getElementById("checkoutBtn").addEventListener("click",async()=>{
@@ -733,7 +737,7 @@ function renderProduct(p){
           <select id="pd-grind">${grinds.map(g=>`<option${g===pdState.grind?" selected":""}>${g}</option>`).join("")}</select></label>
         <div class="buy">
           <div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><output id="pdQty">${pdState.qty}</output><button type="button" data-q="1" aria-label="More">+</button></div>
-          <button class="btn" type="button" id="pdAdd"${soldOut(p)?" disabled":""}>${soldOut(p)?"Sold out":"Add to bag"}</button>
+          <button class="btn" type="button" id="pdAdd"${cantBuy(p)?" disabled":""}>${buyLabel(p)}</button>
         </div>
         <dl class="specs mono" style="border-top:1px solid var(--line);padding-top:20px">
           <dt>Origin</dt><dd>${p.origin}</dd>
@@ -791,7 +795,7 @@ function route(keepScroll){
 window.addEventListener("hashchange",()=>route());route();
 // Pull live products, prices and stock from Shopify when it's connected
 if(SHOP_ON){document.getElementById("previewTag").hidden=true;
-  loadShop().then(()=>{renderHome();renderAll();renderBag();route(true)})
+  loadShop().then(()=>{SHOP_LOADED=true;renderHome();renderAll();renderBag();route(true)})
     .catch(err=>console.warn("Shopify not reachable, showing the built-in lineup:",err.message));}
 </script>
 
