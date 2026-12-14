@@ -63,3 +63,11 @@ Vercel shows.
 - [ ] Shipping, taxes, payments and policies set up in Shopify
 - [ ] `shop-config.js` filled in with the store domain and **public** token
 - [ ] Test order placed with Shopify's test payments, then real payments turned on
+
+## Password lock
+
+`middleware.js` puts a password screen in front of the whole site, checked on Vercel's servers.
+The password is **not** in the code. It's read from the Vercel environment variable `SITE_PASSWORD`
+(Project → Settings → Environment Variables). Change it there and redeploy to change the password.
+If the variable is missing, the site stays locked. Visitors stay unlocked for 30 days on their device.
+To remove the lock when you launch, delete `middleware.js` and redeploy.
