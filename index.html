@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-20px;padding-inline:20px}
 .bar{max-width:var(--max);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1;letter-spacing:.06em;color:var(--copper)}
+.brand .mark{font-family:var(--font-display);font-weight:700;font-size:clamp(17px,2.3vw,26px);white-space:nowrap;line-height:1;letter-spacing:.06em;color:var(--copper)}
 .badge-img{width:40px;height:40px;border-radius:50%;display:block;flex:none}
 .brand .sub{display:block}
 nav.links{display:flex;gap:4px;flex-wrap:wrap}
@@ -247,6 +247,9 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px}
   .bar{height:auto;padding-block:12px;flex-wrap:wrap}
   nav.links{order:3;width:100%;margin-inline:-10px}
   .brand .sub{display:none}
+  .bar .brand .mark{font-size:15px;letter-spacing:.04em}
+  .bar .badge-img{width:32px;height:32px}
+  .bar .bag{padding:6px 10px}
   .new{grid-template-columns:1fr}
   .new .img{border-right:0;border-bottom:1px solid var(--line)}
   .new .info{padding:22px}
@@ -266,8 +269,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px}
   <div class="bar">
     <a class="brand" href="#home" aria-label="Café Ocho Roasters home">
       <img class="badge-img" src="assets/logo.webp" alt="">
-      <span class="mark">CAFÉ OCHO</span>
-      <span class="sub mono muted">Roasters</span>
+      <span class="mark">CAFÉ OCHO ROASTERS</span>
     </a>
     <nav class="links" aria-label="Main">
       <a href="#home" data-r="home">Home</a>
@@ -335,7 +337,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px}
   <section class="page" id="p-about" hidden>
     <div style="display:grid;gap:24px">
       <span class="mono muted">About</span>
-      <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Café Ocho</h1>
+      <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Café Ocho Roasters</h1>
       <p class="about-lede">A family coffee roaster. We roast in small batches and sell straight to you.</p>
     </div>
     <div class="split">
@@ -374,7 +376,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px}
       <div class="info-list">
         <div><span class="mono muted">Address</span><span>[Street address]<br>[City, State ZIP]</span></div>
         <div><span class="mono muted">Hours</span><span>[Mon–Fri 7:00–15:00]<br>[Sat–Sun 8:00–14:00]</span></div>
-        <div><span class="mono muted">Email</span><span>[hello@cafeocho.com]</span></div>
+        <div><span class="mono muted">Email</span><span>[hello@cafeochoroasters.com]</span></div>
         <div><span class="mono muted">Phone</span><span>[(000) 000-0000]</span></div>
         <div><span class="mono muted">Social</span><span>[@cafeochoroasters]</span></div>
       </div>
@@ -394,7 +396,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px}
 
 <footer>
   <div class="wrap foot">
-    <span class="brand"><img class="badge-img" src="assets/logo.webp" alt=""><span class="mark" style="font-size:20px">CAFÉ OCHO</span><span class="mono muted">Roasters</span></span>
+    <span class="brand"><img class="badge-img" src="assets/logo.webp" alt=""><span class="mark" style="font-size:20px">CAFÉ OCHO ROASTERS</span></span>
     <div class="links mono"><a href="#products">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <span class="mono muted">© 2026 Café Ocho Roasters<span id="previewTag"> · Preview</span></span>
   </div>

@@ -33,7 +33,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;back
   font:16px/1.5 "Geist",system-ui,sans-serif;background-image:radial-gradient(#d3b78e 1.2px,transparent 1.3px);background-size:14px 14px}
 .card{width:min(380px,100%);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:32px 28px;display:grid;gap:18px;justify-items:center;text-align:center}
 img{width:84px;height:84px;border-radius:50%}
-h1{margin:0;font:700 34px/1 "Zilla Slab",Georgia,serif;color:var(--copper);letter-spacing:.03em}
+h1{margin:0;font:700 28px/1.1 "Zilla Slab",Georgia,serif;color:var(--copper);letter-spacing:.03em}
 p{margin:0;color:var(--muted)}
 form{display:grid;gap:12px;width:100%}
 input{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff8ec;color:var(--ink);width:100%}
@@ -43,7 +43,7 @@ button{font:500 14px "Geist",sans-serif;letter-spacing:.06em;text-transform:uppe
 </style></head><body>
 <main class="card">
   <img src="/assets/logo.webp" alt="Café Ocho Roasters">
-  <h1>CAFÉ OCHO</h1>
+  <h1>CAFÉ OCHO ROASTERS</h1>
   <p>This site is in private preview. Enter the password to continue.</p>
   <form method="post" action="/__unlock">
     <label for="pw" style="position:absolute;left:-9999px">Password</label>
